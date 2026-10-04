@@ -32,9 +32,9 @@ This function should only modify configuration layer settings."
 
    ;; List of configuration layers to load.
    dotspacemacs-configuration-layers
-   '(;;
+   '(;; standard stuff
      git
-     lsp ;; TODO: do i want some other completion thingy?
+     lsp
      ;;; languages
      html
      javascript
@@ -46,14 +46,12 @@ This function should only modify configuration layer settings."
      python
      toml
      ;;; C-o and C-i
-     evil-better-jumper-layer
+     evil-better-jumper
      ;;; vim-like commenting behavior
      evil-commentary
      ;;; my favorite file browser
      vinegar
      ;;; other built-in things
-     ;; auto-completion
-     ;; better-defaults
      emacs-lisp
      helm
      ;; multiple-cursors
@@ -62,9 +60,6 @@ This function should only modify configuration layer settings."
      ;;        shell-default-height 30
      ;;        shell-default-position 'bottom)
      ;; spell-checking
-     ;; syntax-checking
-     ;; version-control
-     ;; treemacs
      )
 
 
@@ -76,7 +71,7 @@ This function should only modify configuration layer settings."
    ;; `dotspacemacs/user-config'. To use a local version of a package, use the
    ;; `:location' property: '(your-package :location "~/path/to/your-package/")
    ;; Also include the dependencies as they will not be resolved automatically.
-   dotspacemacs-additional-packages '()
+   dotspacemacs-additional-packages '(direnv)
 
    ;; A list of packages that cannot be updated.
    dotspacemacs-frozen-packages '()
@@ -221,8 +216,7 @@ It should only modify the values of Spacemacs settings."
    ;; package can be defined with `:package', or a theme can be defined with
    ;; `:location' to download the theme package, refer the themes section in
    ;; DOCUMENTATION.org for the full theme specifications.
-   dotspacemacs-themes '(spacemacs-dark
-                         spacemacs-light)
+   dotspacemacs-themes '(wombat)
 
    ;; Set the theme for the Spaceline. Supported themes are `spacemacs',
    ;; `all-the-icons', `custom', `doom', `vim-powerline' and `vanilla'. The
@@ -242,8 +236,8 @@ It should only modify the values of Spacemacs settings."
    ;; `fixed-pitch' faces. The `:size' can be specified as
    ;; a non-negative integer (pixel size), or a floating-point (point size).
    ;; Point size is recommended, because it's device independent. (default 10.0)
-   dotspacemacs-default-font '("Source Code Pro"
-                               :size 10.0
+   dotspacemacs-default-font '("JetBrainsMonoNL NF"
+                               :size 12.0
                                :weight normal
                                :width normal)
 
@@ -280,7 +274,7 @@ It should only modify the values of Spacemacs settings."
    ;; and TAB or `C-m' and `RET'.
    ;; In the terminal, these pairs are generally indistinguishable, so this only
    ;; works in the GUI. (default nil)
-   dotspacemacs-distinguish-gui-tab nil
+   dotspacemacs-distinguish-gui-tab t
 
    ;; Name of the default layout (default "Default")
    dotspacemacs-default-layout-name "Default"
@@ -411,7 +405,7 @@ It should only modify the values of Spacemacs settings."
    ;; If non-nil unicode symbols are displayed in the mode line.
    ;; If you use Emacs as a daemon and wants unicode characters only in GUI set
    ;; the value to quoted `display-graphic-p'. (default t)
-   dotspacemacs-mode-line-unicode-symbols t
+   dotspacemacs-mode-line-unicode-symbols nil
 
    ;; If non-nil smooth scrolling (native-scrolling) is enabled. Smooth
    ;; scrolling overrides the default behavior of Emacs which recenters point
@@ -440,11 +434,11 @@ It should only modify the values of Spacemacs settings."
    ;;   :size-limit-kb 1000)
    ;; When used in a plist, `visual' takes precedence over `relative'.
    ;; (default nil)
-   dotspacemacs-line-numbers nil
+   dotspacemacs-line-numbers t
 
    ;; Code folding method. Possible values are `evil', `origami' and `vimish'.
    ;; (default 'evil)
-   dotspacemacs-folding-method 'evil
+   dotspacemacs-folding-method 'vimish
 
    ;; If non-nil and `dotspacemacs-activate-smartparens-mode' is also non-nil,
    ;; `smartparens-strict-mode' will be enabled in programming modes.
@@ -469,7 +463,7 @@ It should only modify the values of Spacemacs settings."
 
    ;; If non-nil, start an Emacs server if one is not already running.
    ;; (default nil)
-   dotspacemacs-enable-server nil
+   dotspacemacs-enable-server t
 
    ;; Set the emacs server socket location.
    ;; If nil, uses whatever the Emacs default is, otherwise a directory path
@@ -590,8 +584,68 @@ This function is called at the very end of Spacemacs startup, after layer
 configuration.
 Put your configuration code here, except for variables that should be set
 before packages are loaded."
+  (spacemacs/set-leader-keys "wn" 'tab-new)
+  (define-key evil-normal-state-map (kbd "] TAB") 'tab-next)
+  (define-key evil-normal-state-map (kbd "[ TAB") 'tab-previous)
+  (spacemacs/set-leader-keys "ol" 'evil-ex-nohighlight)
+  (direnv-mode)
   )
 
 
 ;; Do not write anything past this comment. This is where Emacs will
 ;; auto-generate custom variable definitions.
+(defun dotspacemacs/emacs-custom-settings ()
+  "Emacs custom settings.
+This is an auto-generated function, do not modify its content directly, use
+Emacs customize menu instead.
+This function is called at the very end of Spacemacs initialization."
+  (custom-set-variables
+   ;; custom-set-variables was added by Custom.
+   ;; If you edit it by hand, you could mess it up, so be careful.
+   ;; Your init file should contain only one such instance.
+   ;; If there is more than one, they won't work right.
+   '(package-selected-packages
+     '(ace-link aggressive-indent all-the-icons auto-compile auto-highlight-symbol
+                auto-yasnippet avy-jump-helm-line base16-theme bui
+                centered-cursor-mode clean-aindent-mode code-cells code-review
+                column-enforce-mode company-c-headers company-web cpp-auto-include
+                cython-mode dap-mode define-word devdocs diminish dired-quick-sort
+                direnv disable-mouse disaster dotenv-mode drag-stuff dumb-jump
+                edit-indirect elisp-def elisp-demos elisp-slime-nav emmet-mode emr
+                eval-sexp-fu evil-anzu evil-args evil-cleverparens evil-collection
+                evil-commentary evil-easymotion evil-escape evil-evilified-state
+                evil-exchange evil-goggles evil-iedit-state evil-indent-plus
+                evil-lion evil-lisp-state evil-matchit evil-numbers evil-surround
+                evil-textobj-line evil-tutor evil-unimpaired evil-visual-mark-mode
+                evil-visualstar expand-region eyebrowse fancy-battery
+                flycheck-elsa flycheck-package gendoxy gh-md git-link
+                git-messenger git-modes git-timemachine gitignore-templates
+                golden-ratio google-c-style google-translate helm-ag
+                helm-c-yasnippet helm-comint helm-company helm-css-scss
+                helm-descbinds helm-ls-git helm-lsp helm-make helm-mode-manager
+                helm-org helm-projectile helm-purpose helm-pydoc helm-swoop
+                helm-xref hide-comnt highlight-indentation highlight-numbers
+                highlight-parentheses hl-todo holy-mode hungry-delete hybrid-mode
+                impatient-mode indent-guide info+ inspector js-doc js2-refactor
+                json-mode json-navigator json-reformat link-hint live-py-mode
+                livid-mode lorem-ipsum lsp-docker lsp-origami lsp-treemacs lsp-ui
+                macrostep markdown-toc multi-line nameless nodejs-repl npm-mode
+                open-junk-file org-superstar overseer page-break-lines paradox
+                password-generator pcre2el pip-requirements pipenv pippel poetry
+                popwin prettier-js pug-mode py-isort pydoc pyenv-mode pylookup
+                python-pytest quickrun rainbow-delimiters restart-emacs ron-mode
+                rustic sass-mode scss-mode slim-mode smeargle space-doc spaceline
+                spacemacs-purpose-popwin spacemacs-whitespace-cleanup sphinx-doc
+                string-edit-at-point string-inflection symbol-overlay symon
+                tagedit term-cursor toc-org toml-mode treemacs-evil
+                treemacs-icons-dired treemacs-magit treemacs-persp
+                treemacs-projectile typescript-mode undo-fu-session
+                vi-tilde-fringe volatile-highlights vundo web-beautify web-mode
+                wgrep winum writeroom-mode ws-butler yasnippet-snippets)))
+  (custom-set-faces
+   ;; custom-set-faces was added by Custom.
+   ;; If you edit it by hand, you could mess it up, so be careful.
+   ;; Your init file should contain only one such instance.
+   ;; If there is more than one, they won't work right.
+   )
+  )
