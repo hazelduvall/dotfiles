@@ -13,14 +13,8 @@ function fd {
   command fd --hyperlink=auto "$@"
 }
 
-# TODO: use --hyperlink=auto once it supports that
 function ls {
-  if [ -t 1 ]; then
-    # If stdout is connected to the terminal, output terminal hyperlinks
-    command eza --hyperlink "$@"
-  else
-    command eza "$@"
-  fi
+  command eza --hyperlink=auto "$@"
 }
 
 alias ..="cd .."
