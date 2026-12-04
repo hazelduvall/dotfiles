@@ -28,4 +28,6 @@
     magic-wormhole
     tmux
   ];
+
+  targets.genericLinux.enable = true;
 }
